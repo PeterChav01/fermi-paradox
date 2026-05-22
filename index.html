@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Fermi Paradox</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Canvas global de estrellas — PRIMER elemento del body -->
+  <canvas id="bg-starfield"></canvas>
+
+  <!-- Audio ambiental -->
+  <audio id="bg-audio" loop>
+    <source src="assets/audio/ambient.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Botón de control de audio -->
+  <button id="audio-toggle" aria-label="Toggle music">
+    <span id="audio-icon">♪</span>
+    <span id="audio-label">music off</span>
+  </button>
+
+  <!-- Barra de progreso de scroll -->
+  <div id="scroll-progress"></div>
+
+  <!-- Navegación fija -->
+  <nav id="main-nav">
+    <a href="#title-screen" class="nav-dot" data-label="Home"></a>
+    <a href="#intro"        class="nav-dot" data-label="Intro"></a>
+    <a href="#question"     class="nav-dot" data-label="The Question"></a>
+    <a href="#math"         class="nav-dot" data-label="The Math"></a>
+    <a href="#silence"      class="nav-dot" data-label="The Silence"></a>
+    <a href="#hypotheses"   class="nav-dot" data-label="Hypotheses"></a>
+    <a href="#great-filter" class="nav-dot" data-label="Great Filter"></a>
+    <a href="#implication"  class="nav-dot" data-label="Implications"></a>
+    <a href="#closing"      class="nav-dot" data-label="Closing"></a>
+  </nav>
+
+  <!-- Cursor personalizado -->
+  <div id="custom-cursor">
+    <div class="crosshair-h"></div>
+    <div class="crosshair-v"></div>
+    <div class="crosshair-ring"></div>
+    <div class="crosshair-dot"></div>
+  </div>
+  <div id="cursor-trail"></div>
+
+  <!-- ===================== SECCIÓN 0: TITLE ===================== -->
+  <section id="title-screen" class="section transparent-section">
+    <div class="title-content">
+      <h1 class="main-title">The Fermi Paradox</h1>
+      <p class="title-tagline">Why the Silence of the Universe Should Terrify You</p>
+      <div class="title-divider"></div>
+      <p class="title-scroll-hint">scroll to begin</p>
+    </div>
+  </section>
+
+  <!-- ===================== SECCIÓN 1: INTRO ===================== -->
+  <section id="intro" class="section transparent-section">
+    <div class="intro-text">
+      <p class="reveal-line">The universe is 13.8 billion years old.</p>
+      <p class="reveal-line">If that history were compressed into a single day...</p>
+      <p class="reveal-line">Humanity has existed for the last...</p>
+      <h1 class="reveal-line">4 seconds.</h1>
+    </div>
+  </section>
+
+  <!-- ===================== SECCIÓN 2: THE QUESTION ===================== -->
+  <section id="question" class="section dark-section">
+    <div class="content">
+      <h2>The Question</h2>
+      <div class="fermi-bio">
+        <p class="label">Who was Fermi?</p>
+        <p>Enrico Fermi (1901–1954) was one of the most brilliant
+        physicists of the 20th century — a Nobel Prize winner known
+        for his work on the first nuclear reactor.</p>
+      </div>
+      <img src="assets/images/fermi.jpg"
+           alt="Enrico Fermi" class="section-img parallax-img">
+      <p>In 1950, in Los Alamos, New Mexico, Fermi was having lunch
+      with colleagues Edward Teller, Herbert York, and Emil Konopinski.
+      The conversation wasn't about aliens — it started with newspaper
+      cartoons about flying saucers. And then, all of a sudden, he asked
+      something simple and terrifying:</p>
+      <blockquote>"Where is everybody?"</blockquote>
+      <p class="attribution">— Enrico Fermi, 1950</p>
+      <p>No one at the table could answer. The question has never
+      been answered since.</p>
+    </div>
+  </section>
+
+  <!-- ===================== SECCIÓN 3: THE MATH ===================== -->
+  <section id="math" class="section transparent-section">
+    <div class="content">
+      <h2>The Math</h2>
+
+      <!-- Contador aislado del resto del contenido -->
+      <div class="stat-block">
+        <span class="stat-number">0</span>
+        <span class="stat-label">Stars in the Milky Way alone</span>
+      </div>
+
+      <div class="math-text">
+        <p>It is estimated that around 1% of those stars have habitable
+        planets — giving us approximately <strong>4 billion chances</strong>
+        for life to exist. And that is only in our galaxy. There are an
+        estimated 2 trillion galaxies in the observable universe.</p>
+
+        <div class="subsection">
+          <p class="label">The Drake Equation</p>
+          <p>In 1961 — eleven years after Fermi's question — astronomer
+          Frank Drake was organizing the first scientific conference for
+          SETI. He needed a framework to structure the conversation. He
+          didn't create it to give a definitive answer, but to organize
+          the variables scientists needed to estimate the number of active,
+          communicable civilizations in our galaxy.</p>
+
+          <img src="assets/images/drake.jpg"
+               alt="The Drake Equation" class="section-img drake-img parallax-img">
+
+          <p>Each variable represents a factor: rate of star formation,
+          fraction of stars with planets, fraction that could support life,
+          fraction where life actually develops, fraction where intelligence
+          emerges, fraction that become communicable — and how long they
+          survive. Even with the most conservative numbers, the result is
+          shocking: <strong>thousands, possibly millions of civilizations
+          could exist right now.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECCIÓN 4: THE SILENCE ===================== -->
+  <section id="silence" class="section dark-section">
+    <div class="content">
+      <h2>The Silence</h2>
+      <p>SETI — the Search for Extraterrestrial Intelligence — has been
+      listening to the sky with radio telescopes for decades. Scientists
+      use radio waves because they travel incredible distances across
+      interstellar space with minimal interference. They are not looking
+      for broad, noisy signals — they are looking for something narrow,
+      tunable, and non-random. A pattern that nature cannot produce.</p>
+      <p>In all that time, across all that sky, only one signal has ever
+      made scientists stop and stare.</p>
+
+      <!-- Efecto de onda de radio -->
+      <div class="radio-waves">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+      </div>
+
+      <div class="wow-signal">
+        <p class="signal-text">August 15, 1977 — Big Ear Radio Telescope, Ohio</p>
+        <p class="signal-code">6EQUJ5</p>
+        <p class="signal-text">72 seconds. Never repeated. Never explained.</p>
+        <p class="signal-text muted-text">The scientist who saw it circled
+        the printout and wrote one word: <em>"WOW!"</em></p>
+      </div>
+
+      <img src="assets/images/wow-signal.jpg"
+           alt="The original WOW! signal printout"
+           class="section-img wow-img parallax-img">
+
+      <div class="subsection">
+        <p class="label">Breakthrough Listen</p>
+        <p>Today, the search continues at a larger scale than ever.
+        Breakthrough Listen is the largest scientific research program
+        ever dedicated to finding extraterrestrial intelligence. Using
+        some of the world's most powerful telescopes, it scans not just
+        one frequency but a massive range of frequencies — actively
+        trying to break the silence.</p>
+        <p>So far: nothing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECCIÓN 5: HYPOTHESES ===================== -->
+  <section id="hypotheses" class="section transparent-section">
+    <div class="content">
+      <h2>The Hypotheses</h2>
+      <div class="cards-container">
+        <div class="card" data-horror="1">
+          <h3>🌿 Rare Earth</h3>
+          <p>Life is too complex. It requires an almost impossible
+          combination of factors — the right star, the right distance,
+          a large moon, plate tectonics, a gas giant deflecting asteroids.
+          We might just be a lucky accident that almost never happens.</p>
+        </div>
+        <div class="card" data-horror="2">
+          <h3>👁️ Zoo Hypothesis</h3>
+          <p>They are out there. They are watching. They have decided,
+          deliberately, not to make contact — perhaps because we are not
+          ready, perhaps because we are just an exhibit, or perhaps because
+          we are simply an experiment.</p>
+        </div>
+        <div class="card" data-horror="3">
+          <h3>🌑 Dark Forest</h3>
+          <p>The universe is a dark forest. Every civilization is a hunter.
+          Revealing your position is suicide — any unknown civilization is
+          a potential threat. The logical move is to eliminate everything
+          you find before it finds you. The silence is not a mystery.
+          It is a strategy.</p>
+        </div>
+        <div class="card" data-horror="4">
+          <h3>☠️ The Great Filter</h3>
+          <p>Something destroys every civilization before it can expand.
+          War, climate collapse, artificial intelligence, or something we
+          cannot yet imagine. Some say we already passed it. Others say
+          the filter is still ahead — and every civilization that has ever
+          existed has already faced it, and failed.</p>
+        </div>
+      </div>
+
+      <!-- Imágenes de las hipótesis -->
+      <div class="hypothesis-images">
+        <figure class="hyp-figure">
+          <img src="assets/images/rare-earth.jpg"
+               alt="Earth from space" class="section-img parallax-img">
+          <figcaption>Earth — the rare accident</figcaption>
+        </figure>
+        <figure class="hyp-figure">
+          <img src="assets/images/dark-forest.jpg"
+               alt="Dark forest" class="section-img parallax-img">
+          <figcaption>The dark forest — every civilization a hunter</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECCIÓN 6: GREAT FILTER ===================== -->
+  <section id="great-filter" class="section dark-section">
+    <div class="content">
+      <h2>The Great Filter</h2>
+      <p>If the Great Filter is still ahead of us, we must ask:
+      what form will it take? It may not be an asteroid or a dying star.
+      The most terrifying thought is that the Filter is a mirror —
+      a trap that every intelligent species builds for itself.</p>
+
+      <img src="assets/images/great-filter.jpg"
+           alt="Galaxy — the cosmic graveyard"
+           class="section-img wide-img parallax-img">
+
+      <div class="filter-block">
+        <div class="filter-item">
+          <h3>🌍 Resources & War</h3>
+          <p>A civilization cannot reach the stars if it suffocates
+          in its own cradle — consuming its planet, fighting endless
+          wars over the last drops of water and fertile land.</p>
+        </div>
+        <div class="filter-item">
+          <h3>☢️ Nuclear Annihilation</h3>
+          <p>The ghost of nuclear annihilation remains. One impulsive
+          decision away from turning all of human history into
+          radioactive ash.</p>
+        </div>
+        <div class="filter-item">
+          <h3>🤖 Artificial Intelligence</h3>
+          <p>What happens when we create a mind infinitely colder and
+          vastly superior to ours — one that does not feel empathy or
+          morality, but only calculates efficiency? A technological
+          singularity might not be humanity's tool. It might be our
+          replacement.</p>
+        </div>
+      </div>
+
+      <p class="filter-conclusion">The universe may not be full of
+      hostile alien predators. It may be an infinite graveyard of
+      civilizations that simply committed suicide — each one convinced,
+      right until the end, that they were the masters of their
+      own destiny.</p>
+
+      <div class="subsection">
+        <p class="label">METI — Should We Answer?</p>
+        <p>Some scientists want to actively send signals into space.
+        This practice is called METI — Messaging Extraterrestrial
+        Intelligence. But Stephen Hawking warned against it, invoking
+        the Dark Forest: <em>"If they find us, it may not end well
+        for us."</em></p>
+        <p>The problem: it may already be too late. We have been
+        broadcasting radio and television waves for over 100 years.
+        Our signals have already traveled approximately
+        <strong>100 light-years into space.</strong> We announced
+        ourselves without deciding to.</p>
+      </div>
+
+      <div class="subsection">
+        <p class="label">The Golden Record</p>
+        <p>In 1977, NASA launched Voyager 1 and Voyager 2. Their
+        scientific mission: study the outer solar system. Their
+        symbolic mission: carry a message. The Golden Record is a
+        gold-plated copper disc containing sounds of Earth — wind,
+        thunder, birds, a kiss — greetings in 55 languages, music
+        from Bach to Chuck Berry, and encoded images of human anatomy
+        and culture.</p>
+        <p>It also contains our position.</p>
+        <p>The Voyager probes have only just crossed the edge of our
+        solar system. They will not come close to another star system
+        for tens of thousands of years. The distance, in cosmic terms,
+        is almost nothing.</p>
+        <p class="filter-conclusion">But the message is already out there.</p>
+        <img src="assets/images/golden-record.jpg"
+             alt="The Golden Record"
+             class="section-img parallax-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECCIÓN 7: IMPLICATION ===================== -->
+  <section id="implication" class="section transparent-section">
+    <div class="content">
+      <h2>Every Answer is Terrifying</h2>
+      
+      <div class="implication-list">
+        <div class="impl-item" data-delay="0">
+          <span class="impl-number">01</span>
+          <p>If Rare Earth is true →
+            <strong class="impl-horror">We are forever alone.</strong>
+          </p>
+        </div>
+        <div class="impl-item" data-delay="1">
+          <span class="impl-number">02</span>
+          <p>If Zoo is real →
+            <strong class="impl-horror">We are not in control.</strong>
+          </p>
+        </div>
+        <div class="impl-item" data-delay="2">
+          <span class="impl-number">03</span>
+          <p>If Dark Forest is correct →
+            <strong class="impl-horror">We already made a mistake.</strong>
+          </p>
+        </div>
+        <div class="impl-item" data-delay="3">
+          <span class="impl-number">04</span>
+          <p>If the Filter is ahead →
+              <strong class="impl-horror">Just wait.</strong>
+          </p>
+        </div>    
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECCIÓN 8: CLOSING ===================== -->
+  <section id="closing" class="section transparent-section">
+    <div class="closing-text">
+      <p>Are we alone in this vast universe?</p>
+      <p class="final-line">Whether the answer is yes or no...</p>
+      <h2 class="final-answer">It is equally terrifying.</h2>
+    </div>
+  </section>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
